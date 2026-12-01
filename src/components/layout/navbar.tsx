@@ -2,11 +2,12 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Bell, BookOpen, CalendarDays, Home, MapPinned, MessageCircle, Moon, Search, ShoppingBag, Sun, Menu } from "lucide-react";
+import { Bell, BookOpen, CalendarDays, Home, LogOut, MapPinned, MessageCircle, Moon, Search, ShoppingBag, Sun, Menu, UserCog, UserRound } from "lucide-react";
 import { useTheme } from "next-themes";
 import { useMemo, useState } from "react";
 import { Avatar } from "@/components/ui/avatar";
 import { useApp } from "@/components/providers";
+import { ROLE_LABELS } from "@/data/undc";
 import { cn } from "@/lib/utils";
 
 const tabs = [
@@ -15,14 +16,27 @@ const tabs = [
   { href: "/academico", label: "Biblioteca/Apuntes", icon: BookOpen },
   { href: "/marketplace", label: "Marketplace", icon: ShoppingBag },
   { href: "/eventos", label: "Eventos", icon: CalendarDays }
-];
+] as const;
 
 export function Navbar({ onOpenMobileNav }: { onOpenMobileNav?: () => void }) {
   const pathname = usePathname();
   const { theme, setTheme } = useTheme();
-  const { profile } = useApp();
+  const { profile, demoMode, logout } = useApp();
   const [q, setQ] = useState("");
-  const active = useMemo(() => pathname === "/" ? "/" : `/${pathname.split("/")[1]}`, [pathname]);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [signingOut, setSigningOut] = useState(false);
+  const active = useMemo(() => (pathname === "/" ? "/" : `/${pathname.split("/")[1]}`), [pathname]);
+  const rolLabel = profile?.rol ? ROLE_LABELS[profile.rol] : demoMode ? "Invitado" : "Sin sesión";
+
+  async function handleLogout() {
+    setSigningOut(true);
+    try {
+      await logout();
+    } finally {
+      setSigningOut(false);
+      setMenuOpen(false);
+    }
+  }
 
   return (
     <header className="sticky top-0 z-40 border-b border-gray-200/80 dark:border-brand-hoverDark bg-white/95 dark:bg-brand-cardDark/95 backdrop-blur">
@@ -63,10 +77,47 @@ export function Navbar({ onOpenMobileNav }: { onOpenMobileNav?: () => void }) {
           </button>
           <Link href="/notificaciones" className="btn-secondary !px-2.5 relative" aria-label="Notificaciones"><Bell size={18} /><span className="absolute -top-1 -right-1 h-4 min-w-4 px-1 rounded-full bg-red-500 text-[10px] text-white flex items-center justify-center">3</span></Link>
           <Link href="/messages" className="btn-secondary !px-2.5 relative" aria-label="Mensajes"><MessageCircle size={18} /><span className="absolute -top-1 -right-1 h-4 min-w-4 px-1 rounded-full bg-red-500 text-[10px] text-white flex items-center justify-center">2</span></Link>
-          <Link href="/perfil" className="flex items-center gap-2 rounded-xl px-2 py-1 hover:bg-gray-100 dark:hover:bg-[#3a3b3c]">
-            <Avatar src={profile?.avatar_url} name={profile?.nombre || "Invitado UNDC"} size={34} />
-            <span className="hidden xl:block text-sm font-medium max-w-[120px] truncate">{profile?.nombre?.split(" ")[0] || "Invitado"}</span>
-          </Link>
+
+          <div className="relative">
+            <button
+              onClick={() => setMenuOpen((v) => !v)}
+              className="flex items-center gap-2 rounded-xl px-2 py-1 hover:bg-gray-100 dark:hover:bg-[#3a3b3c]"
+              aria-haspopup="menu"
+              aria-expanded={menuOpen}
+            >
+              <Avatar src={profile?.avatar_url} name={profile?.nombre || "Invitado UNDC"} size={34} />
+              <span className="hidden xl:flex flex-col items-start leading-tight">
+                <span className="text-sm font-medium max-w-[120px] truncate">{profile?.nombre?.split(" ")[0] || "Invitado"}</span>
+                <span className="text-[11px] muted">{rolLabel}</span>
+              </span>
+            </button>
+
+            {menuOpen && (
+              <>
+                <button className="fixed inset-0 z-40 cursor-default" aria-label="Cerrar menú de usuario" onClick={() => setMenuOpen(false)} />
+                <div className="absolute right-0 mt-2 z-50 w-64 card p-2 shadow-lg" role="menu">
+                  <div className="px-3 py-2 border-b dark:border-brand-hoverDark">
+                    <div className="font-semibold truncate">{profile?.nombre || "Invitado UNDC"}</div>
+                    <div className="text-xs muted truncate">{profile?.email || "Sin correo vinculado"}</div>
+                    <div className="mt-1 text-[11px] font-medium text-brand-blue2">{rolLabel}{demoMode ? " · modo demo" : ""}</div>
+                  </div>
+                  <Link href="/perfil" onClick={() => setMenuOpen(false)} className="flex items-center gap-2 px-3 py-2 mt-1 rounded-lg text-sm hover:bg-gray-100 dark:hover:bg-[#3a3b3c]">
+                    <UserRound size={16} /> Ver mi perfil
+                  </Link>
+                  <Link href="/perfil/editar" onClick={() => setMenuOpen(false)} className="flex items-center gap-2 px-3 py-2 rounded-lg text-sm hover:bg-gray-100 dark:hover:bg-[#3a3b3c]">
+                    <UserCog size={16} /> Editar perfil
+                  </Link>
+                  <button
+                    onClick={handleLogout}
+                    disabled={signingOut}
+                    className="w-full flex items-center gap-2 px-3 py-2 mt-1 rounded-lg text-sm font-medium text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20 disabled:opacity-60"
+                  >
+                    <LogOut size={16} /> {signingOut ? "Cerrando sesión..." : "Cerrar sesión"}
+                  </button>
+                </div>
+              </>
+            )}
+          </div>
         </div>
       </div>
     </header>

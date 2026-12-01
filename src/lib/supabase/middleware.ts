@@ -29,7 +29,7 @@ export async function updateSession(request: NextRequest) {
 
   const isAuthRoute = request.nextUrl.pathname.startsWith("/login") || request.nextUrl.pathname.startsWith("/auth");
   const isPublicAsset = request.nextUrl.pathname.startsWith("/_next") || request.nextUrl.pathname.includes(".");
-  const demo = process.env.NEXT_PUBLIC_DEMO_MODE === "true";
+  const demo = request.cookies.get("undc-demo-mode")?.value === "1";
 
   if (!user && !isAuthRoute && !isPublicAsset && !demo) {
     const url = request.nextUrl.clone();

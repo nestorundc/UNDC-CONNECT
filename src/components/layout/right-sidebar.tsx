@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { CalendarClock, Car, CloudSun, MapPinned, Sparkles } from "lucide-react";
+import { CalendarClock, Car, CloudSun, Sparkles } from "lucide-react";
 import { Avatar } from "@/components/ui/avatar";
 import { CARPOOL_RIDES, PROFILES } from "@/data/mock";
 import { CARRERAS, SEDES } from "@/data/undc";

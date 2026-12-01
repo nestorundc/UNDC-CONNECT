@@ -1,4 +1,4 @@
-import { Group, SedeId, SchoolId } from "@/types";
+import { Group, SedeId, SchoolId, TurnoId, UserRole } from "@/types";
 
 export const SEDES: Record<SedeId, { id: SedeId; nombre: string; distrito: string; descripcion: string; coords: [number, number]; color: string; imagen: string }> = {
   "san-luis": {
@@ -8,7 +8,7 @@ export const SEDES: Record<SedeId, { id: SedeId; nombre: string; distrito: strin
     descripcion: "Sede principal de formación en Ingeniería de Sistemas, Agronomía y actividades académicas.",
     coords: [-13.0525, -76.4308],
     color: "#1d4ed8",
-    imagen: "https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1200&q=80"
+    imagen: "/images/undc/undc-campus-01.jpg"
   },
   "san-vicente": {
     id: "san-vicente",
@@ -17,7 +17,7 @@ export const SEDES: Record<SedeId, { id: SedeId; nombre: string; distrito: strin
     descripcion: "Sede administrativa y académica para Administración, Contabilidad y Turismo y Hotelería.",
     coords: [-13.0754, -76.3834],
     color: "#15803d",
-    imagen: "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1200&q=80"
+    imagen: "/images/undc/undc-campus-03.jpg"
   },
   hualcara: {
     id: "hualcara",
@@ -26,7 +26,7 @@ export const SEDES: Record<SedeId, { id: SedeId; nombre: string; distrito: strin
     descripcion: "Laboratorios agrícolas, parcelas experimentales y prácticas de campo.",
     coords: [-13.0618, -76.3522],
     color: "#d97706",
-    imagen: "https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=1200&q=80"
+    imagen: "/images/undc/undc-campus-06.jpg"
   },
   imperial: {
     id: "imperial",
@@ -35,7 +35,7 @@ export const SEDES: Record<SedeId, { id: SedeId; nombre: string; distrito: strin
     descripcion: "Extensión universitaria, bienestar, vinculación social y actividades intersedes.",
     coords: [-13.0603, -76.3527],
     color: "#7c3aed",
-    imagen: "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1200&q=80"
+    imagen: "/images/undc/undc-campus-09.jpg"
   }
 };
 
@@ -81,6 +81,40 @@ export const CARRERAS: Record<SchoolId, { id: SchoolId; nombre: string; facultad
     descripcion: "Turismo, hospitalidad, gestión de servicios y desarrollo local."
   }
 };
+
+export const ROLE_LABELS: Record<UserRole, string> = {
+  estudiante: "Estudiante",
+  docente: "Docente",
+  delegado: "Delegado",
+  admin: "Administrador"
+};
+
+export const ROL_OPTIONS: { value: UserRole; label: string }[] = [
+  { value: "estudiante", label: "Estudiante" },
+  { value: "docente", label: "Docente / Profesor" },
+  { value: "delegado", label: "Delegado de aula" },
+  { value: "admin", label: "Administrador" }
+];
+
+export const TURNO_OPTIONS: { value: TurnoId; label: string }[] = [
+  { value: "mañana", label: "Turno mañana" },
+  { value: "tarde", label: "Turno tarde" },
+  { value: "noche", label: "Turno noche" }
+];
+
+export const CICLO_OPTIONS = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "Egresado"] as const;
+
+export const CAMPUS_GALLERY: { src: string; sede: SedeId; caption: string }[] = [
+  { src: "/images/undc/undc-campus-01.jpg", sede: "san-luis", caption: "Campus Universitario San Luis" },
+  { src: "/images/undc/undc-campus-02.jpg", sede: "san-luis", caption: "Open Door UNDC" },
+  { src: "/images/undc/undc-campus-03.jpg", sede: "san-vicente", caption: "Casa de la Cultura" },
+  { src: "/images/undc/undc-campus-04.jpg", sede: "san-vicente", caption: "Vida académica" },
+  { src: "/images/undc/undc-campus-06.jpg", sede: "hualcara", caption: "Prácticas de campo" },
+  { src: "/images/undc/undc-campus-08.jpg", sede: "hualcara", caption: "Laboratorios UNDC" },
+  { src: "/images/undc/undc-campus-09.jpg", sede: "imperial", caption: "Actividades inter-sedes" },
+  { src: "/images/undc/undc-campus-11.jpg", sede: "imperial", caption: "Feria institucional" },
+  { src: "/images/undc/undc-campus-12.jpg", sede: "san-luis", caption: "Comunidad UNDC" }
+];
 
 export const SEDE_OPTIONS = [
   { value: "todas", label: "Todo el Campus UNDC" },

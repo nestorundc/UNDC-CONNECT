@@ -29,8 +29,8 @@ export function CarpoolModule() {
     setRides((prev) => [{
       id: `r-${Date.now()}`,
       driver: profile,
-      origen: form.origen as any,
-      destino: form.destino as any,
+      origen: form.origen as CarpoolRide["origen"],
+      destino: form.destino as CarpoolRide["destino"],
       salida: new Date(form.salida).toISOString(),
       asientos_total: form.asientos,
       asientos_disponibles: form.asientos,

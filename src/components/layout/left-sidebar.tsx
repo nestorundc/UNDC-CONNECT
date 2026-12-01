@@ -4,7 +4,7 @@ import Link from "next/link";
 import { BadgeCheck, BookMarked, Briefcase, Calendar, GraduationCap, MapPin, Users, UtensilsCrossed } from "lucide-react";
 import { Avatar } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
-import { CARRERAS, SEDES } from "@/data/undc";
+import { CARRERAS, ROLE_LABELS, SEDES } from "@/data/undc";
 import { useApp } from "@/components/providers";
 
 const shortcuts = [
@@ -13,7 +13,7 @@ const shortcuts = [
   { href: "/marketplace?cat=empleos", label: "Bolsa de Trabajo Cañete", icon: Briefcase },
   { href: "/eventos", label: "Eventos y Bienestar", icon: Calendar },
   { href: "/eventos#comedor", label: "Comedor Universitario", icon: UtensilsCrossed }
-];
+] as const;
 
 export function LeftSidebar() {
   const { profile } = useApp();
@@ -35,6 +35,8 @@ export function LeftSidebar() {
           <div className="flex gap-2 flex-wrap pt-1">
             <Badge>{profile?.codigo_universitario || "Código UNDC"}</Badge>
             <Badge className="bg-amber-50 text-amber-700 dark:bg-amber-900/30 dark:text-amber-200">Ciclo {profile?.ciclo || "-"}</Badge>
+            {profile?.turno && <Badge className="bg-indigo-50 text-indigo-700 dark:bg-indigo-900/30 dark:text-indigo-200">Turno {profile.turno}</Badge>}
+            {profile?.rol && <Badge className="bg-green-50 text-green-700 dark:bg-green-900/30 dark:text-green-200">{ROLE_LABELS[profile.rol]}</Badge>}
           </div>
         </div>
         <p className="text-sm muted mt-3 line-clamp-3">{profile?.bio || "Conecta con estudiantes de San Luis, San Vicente, Hualcará e Imperial."}</p>

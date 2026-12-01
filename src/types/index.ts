@@ -7,6 +7,10 @@ export type SchoolId =
   | "agronomia"
   | "turismo-hoteleria";
 
+export type TurnoId = "mañana" | "tarde" | "noche";
+
+export type UserRole = "estudiante" | "docente" | "delegado" | "admin";
+
 export interface Profile {
   id: string;
   nombre: string;
@@ -17,10 +21,11 @@ export interface Profile {
   codigo_universitario: string;
   escuela_profesional: SchoolId;
   ciclo: string;
+  turno?: TurnoId;
   sede_principal: SedeId;
   bio: string;
   verificado: boolean;
-  rol?: "estudiante" | "docente" | "delegado" | "admin";
+  rol?: UserRole;
 }
 
 export type ReactionType = "like" | "love" | "util" | "crack";

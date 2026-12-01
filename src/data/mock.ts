@@ -11,10 +11,11 @@ export const DEMO_PROFILE: Profile = {
   codigo_universitario: "2021010452",
   escuela_profesional: "ingenieria-sistemas",
   ciclo: "VIII",
+  turno: "mañana",
   sede_principal: "san-luis",
   bio: "Estudiante de Ingeniería de Sistemas. Construyendo soluciones para conectar sedes UNDC.",
   verificado: true,
-  rol: "delegado"
+  rol: "estudiante"
 };
 
 export const PROFILES: Profile[] = [
@@ -28,9 +29,11 @@ export const PROFILES: Profile[] = [
     codigo_universitario: "2020020111",
     escuela_profesional: "administracion",
     ciclo: "IX",
+    turno: "tarde",
     sede_principal: "san-vicente",
     bio: "Administración UNDC. Emprendimiento y gestión en Cañete.",
-    verificado: false
+    verificado: false,
+    rol: "estudiante"
   },
   {
     id: "u3",
@@ -41,9 +44,11 @@ export const PROFILES: Profile[] = [
     codigo_universitario: "2021030220",
     escuela_profesional: "agronomia",
     ciclo: "VII",
+    turno: "mañana",
     sede_principal: "hualcara",
     bio: "Agronomía sostenible. Prácticas en Fundo Don Luis / Hualcará.",
-    verificado: true
+    verificado: true,
+    rol: "estudiante"
   },
   {
     id: "u4",
@@ -54,9 +59,11 @@ export const PROFILES: Profile[] = [
     codigo_universitario: "2022010315",
     escuela_profesional: "contabilidad",
     ciclo: "VI",
+    turno: "noche",
     sede_principal: "san-vicente",
     bio: "Contabilidad y tributación. Buscando equipo para concursos.",
-    verificado: false
+    verificado: false,
+    rol: "estudiante"
   },
   {
     id: "u5",
@@ -67,9 +74,11 @@ export const PROFILES: Profile[] = [
     codigo_universitario: "2020040507",
     escuela_profesional: "turismo-hoteleria",
     ciclo: "X",
+    turno: "tarde",
     sede_principal: "san-vicente",
     bio: "Turismo y Hotelería. Promoviendo experiencias del valle de Cañete.",
-    verificado: true
+    verificado: true,
+    rol: "delegado"
   }
 ];
 

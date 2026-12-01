@@ -33,6 +33,7 @@ create table if not exists public.profiles (
   codigo_universitario text,
   escuela_profesional public.school_id,
   ciclo text,
+  turno text default 'mañana' check (turno in ('mañana','tarde','noche')),
   sede_principal public.sede_id,
   bio text,
   avatar_url text,
@@ -42,6 +43,12 @@ create table if not exists public.profiles (
   created_at timestamptz default now(),
   updated_at timestamptz default now()
 );
+
+-- Migración para bases de datos ya creadas: agrega el turno si no existe.
+alter table public.profiles add column if not exists turno text default 'mañana';
+do $$ begin
+  alter table public.profiles add constraint profiles_turno_check check (turno in ('mañana','tarde','noche'));
+exception when duplicate_object then null; end $$;
 
 -- =========================
 -- SOCIAL CORE

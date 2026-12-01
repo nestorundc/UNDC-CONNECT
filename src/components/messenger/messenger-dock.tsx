@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { MessageCircle, Minus, Send, X } from "lucide-react";
+import { MessageCircle, Minus, Send } from "lucide-react";
 import { CONVERSATIONS, MESSAGES } from "@/data/mock";
 import { Avatar } from "@/components/ui/avatar";
 import { useApp } from "@/components/providers";

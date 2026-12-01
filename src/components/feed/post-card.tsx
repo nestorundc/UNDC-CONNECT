@@ -3,14 +3,14 @@
 import { useMemo, useState } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
-import { BadgeCheck, FileText, Globe, MessageCircle, MoreHorizontal, Share2, ThumbsUp, Heart, Lightbulb, Sparkles } from "lucide-react";
+import { BadgeCheck, FileText, Globe, MessageCircle, MoreHorizontal, Share2, ThumbsUp, Heart, Lightbulb, Sparkles, type LucideIcon } from "lucide-react";
 import { Avatar } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Post, ReactionType } from "@/types";
 import { CARRERAS, SEDES } from "@/data/undc";
 import { formatRelativeTime, cn } from "@/lib/utils";
 
-const reactionMeta: { key: ReactionType; label: string; icon: any; className: string }[] = [
+const reactionMeta: { key: ReactionType; label: string; icon: LucideIcon; className: string }[] = [
   { key: "like", label: "Me gusta", icon: ThumbsUp, className: "text-brand-blue2" },
   { key: "love", label: "Me encanta", icon: Heart, className: "text-red-500" },
   { key: "util", label: "Me sirve", icon: Lightbulb, className: "text-brand-gold" },

@@ -44,7 +44,7 @@ export function Feed() {
         </div>
       </div>
 
-      <CreatePostCard onCreate={(p) => profile && setPosts((prev) => [{ id: `local-${Date.now()}`, author: profile, content: p.content, created_at: new Date().toISOString(), sede: p.sede as any, escuela: "todas", tipo: p.tipo as any, reactions: { like: 0, love: 0, util: 0, crack: 0 }, comments_count: 0, shares: 0 }, ...prev])} />
+      <CreatePostCard onCreate={(p) => profile && setPosts((prev) => [{ id: `local-${Date.now()}`, author: profile, content: p.content, created_at: new Date().toISOString(), sede: p.sede as Post["sede"], escuela: "todas", tipo: p.tipo as Post["tipo"], reactions: { like: 0, love: 0, util: 0, crack: 0 }, comments_count: 0, shares: 0 }, ...prev])} />
       {loading ? (
         <div className="space-y-4">
           {[1, 2, 3].map((i) => (
@@ -57,7 +57,7 @@ export function Feed() {
       ) : (
         <>
           {filtered.map((post) => <PostCard key={post.id} post={post} />)}
-          {filtered.length === 0 && <div className="card p-8 text-center muted">No hay publicaciones para este filtro. Prueba con "Todo el Campus UNDC".</div>}
+          {filtered.length === 0 && <div className="card p-8 text-center muted">No hay publicaciones para este filtro. Prueba con “Todo el Campus UNDC”.</div>}
         </>
       )}
 
