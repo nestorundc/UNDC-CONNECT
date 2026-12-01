@@ -1,0 +1,61 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: 243 244 246;
+  --card: 255 255 255;
+  --text: 17 24 39;
+  --muted: 107 114 128;
+  --border: 229 231 235;
+}
+
+.dark {
+  --bg: 24 25 26;
+  --card: 36 37 38;
+  --text: 228 230 235;
+  --muted: 176 179 184;
+  --border: 58 59 60;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  color: rgb(var(--text));
+  background: rgb(var(--bg));
+  font-feature-settings: "rlig" 1, "calt" 1;
+}
+
+* {
+  border-color: rgb(var(--border));
+}
+
+@layer components {
+  .card {
+    @apply bg-white dark:bg-brand-cardDark border border-gray-200 dark:border-brand-hoverDark rounded-2xl shadow-soft;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-brand-blue2 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700 transition disabled:opacity-60;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gray-100 dark:bg-brand-hoverDark px-4 py-2 text-sm font-semibold text-gray-800 dark:text-gray-100 hover:bg-gray-200 dark:hover:bg-[#4a4b4c] transition;
+  }
+  .input {
+    @apply w-full rounded-xl border border-gray-200 dark:border-brand-hoverDark bg-white dark:bg-[#3a3b3c] px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-brand-blue2/40;
+  }
+  .muted { @apply text-gray-500 dark:text-gray-400; }
+}
+
+/* Leaflet in dark/light containers */
+.leaflet-container {
+  width: 100%;
+  height: 100%;
+  border-radius: 1rem;
+  z-index: 0;
+}
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: rgba(107,114,128,.35); border-radius: 999px; }
+::-webkit-scrollbar-track { background: transparent; }

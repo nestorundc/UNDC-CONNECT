@@ -1,0 +1,10 @@
+import { Suspense } from "react";
+import { LoginScreen } from "@/components/auth/login-screen";
+
+export default function LoginPage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen flex items-center justify-center">Cargando...</div>}>
+      <LoginScreen />
+    </Suspense>
+  );
+}
